@@ -1,20 +1,20 @@
 class main {
     
     public static void main(String[] args){
-     String[] oopsBanner = {
-            String.join(" ", "  *** ", "   *** ", " ****** ", " ***** "),
-            String.join(" ", " ** **", " **  **", " **  **", "** "),
-            String.join(" ", "**   **", "**   **", "**  **", "** "),
-            String.join(" ", "**   **", "**   **", "**  **", "** "),
-            String.join(" ", "**   **", "**   **", "****** ", "  *** "),
-            String.join(" ", "**   **", "**   **", "** ", "        ** "),
-            String.join(" ", "**   **", "**   **", "** ", "        ** "),
-            String.join(" ", " ** ** ", " ** ** ", "** ", "        ** "),
-            String.join(" ", "  *** ", "   *** ", "** ", "     ***** ")
+     String[] oopsBannerLines = {
+            String.join("", "  *** ", "    *** ", "   ****** ", "  ***** "),
+            String.join("", "**   ** ", "**   ** "," **  ** ", " ** "),
+            String.join("", "**   **", " **   **", "  **  ** ", "** "),
+            String.join("", "**   **", " **   **", "  **  ** ", "** "),
+            String.join("", "**   **", " **   **", "  ****** ", "  *** "),
+            String.join("", "**   **", " **   **", "  ** ", "         ** "),
+            String.join("", "**   **", " **   **", "  ** ", "         ** "),
+            String.join("", "**   ** ", "**   ** "," ** ", "         ** "),
+            String.join("", "  *** ", "    *** ",  "   ** ", "     ***** ")
         };
 
-        // Loop through the array to print the banner
-        for (String line : oopsBanner) {
+        // 4: Enhanced For Loop
+        for (String line : oopsBannerLines) {
             System.out.println(line);
         }
     }
