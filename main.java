@@ -1,62 +1,56 @@
-import java.util.*;
-class CharacterPattern {
-    private char character;
-    private String[] pattern;
-    public CharacterPattern(char character, String[] pattern) {
-        this.character = character;
-        this.pattern = pattern;
-    }
-    public char getCharacter() {
-        return character;
-    }
-    public String[] getPattern() {
-        return pattern;
-    }
-}
-
+import java.util.HashMap;
 public class main {
 
-    public static void main(String[] args) {
-        Map<Character, CharacterPattern> patternMap = new HashMap<>();
+    public static HashMap<Character, String[]> createCharacterMap() {
+        
+        HashMap<Character, String[]> charMap = new HashMap<>();
 
-        patternMap.put('O', new CharacterPattern('O', new String[]{
-                "  *****  ",
-                "**     **",
-                "**     **",
-                "**     **",
-                "**     **",
-                "**     **",
-                "  *****  "
-        }));
+        charMap.put('O', new String[] {
+            "      *** ",
+            "    **   ** ",
+            "   **     **",
+            "   **     **",
+            "   **     **",
+            "    **   ** ",
+            "      *** "
+        });
 
-        patternMap.put('P', new CharacterPattern('P', new String[]{
-                " ****** ",
-                "**    **",
-                "**    **",
-                "****** ",
-                "**      ",
-                "**      ",
-                "**      "
-        }));
+        charMap.put('P', new String[] {
+            "      ****** ",
+            "  **  ** ",
+            "  **  ** ",
+            "  ****** ",
+            "  ** ",
+            "  ** ",
+            "      ** "
+        });
 
-        patternMap.put('S', new CharacterPattern('S', new String[]{
-                " ***** ",
-                "**      ",
-                "**      ",
-                " ***** ",
-                "     **",
-                "     **",
-                "***** "
-        }));
-        String word = "OOPS";
-        for (int row = 0; row < 7; row++) {
-            for (char c : word.toCharArray()) {
-                CharacterPattern cp = patternMap.get(c);
-                if (cp != null) {
-                    System.out.print(cp.getPattern()[row] + "   ");
-                }
+        charMap.put('S', new String[] {
+            "  ***** ",
+            " ** ** ",
+            " ** ",
+            "  *** ",
+            "     ** ",
+            " ** ** ",
+            "  ***** "
+        });
+
+        return charMap;
+    }
+    public static void displayBanner(String message, HashMap<Character, String[]> charMap) {
+        int patternHeight = charMap.get('O').length;
+        for (int line = 0; line < patternHeight; line++) {
+            StringBuilder sb = new StringBuilder();
+            
+            for (char ch : message.toCharArray()) {
+                String[] pattern = charMap.get(ch);
+                sb.append(pattern[line]).append("  "); 
             }
-            System.out.println();
+            System.out.println(sb.toString());
         }
+    }    public static void main(String[] args) {
+        HashMap<Character, String[]> charMap = createCharacterMap();
+        String message = "OOPS";
+        displayBanner(message, charMap);
     }
 }
